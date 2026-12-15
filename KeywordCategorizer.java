@@ -9,7 +9,11 @@ interface Categorizer {
 
     String categorize(String description);
 }
+<<<<<<< HEAD
 
+=======
+//
+>>>>>>> c033a7177c3955b9fea863d36fbdb28db5478574
 /**
  * Predefined rules: if the description contains a keyword,
  * the expense goes to that category.   e.g. "pizza night" -> Food
