@@ -100,6 +100,10 @@ const catClass = c => "cat-" + c;
 
 let sortMode = "date";
 let tab = "list";
+<<<<<<< HEAD
+=======
+let busy = false;
+>>>>>>> 7cae99a04d247f606b9a5227f22ad62eb9e15855
 
 // storage (every access guarded; page works without it)
 const KEY = "expense-analyzer-v1";
@@ -190,6 +194,7 @@ function renderMonths() {
     }).join("")}</div>`;
 }
 
+<<<<<<< HEAD
 /* ===== Monthly budget ===== */
 const BUDGET_KEY = KEY + "-budget";
 let budget = 0;            // same limit applies to every month
@@ -254,11 +259,19 @@ $("btnExport").addEventListener("click", () => {
 
 function renderAll() {
   renderKpis(); renderCategories(); renderList(); renderMonths(); renderBudget(); save();
+=======
+function renderAll() {
+  renderKpis(); renderCategories(); renderList(); renderMonths(); save();
+>>>>>>> 7cae99a04d247f606b9a5227f22ad62eb9e15855
 }
 
 function setTab(name) {
   tab = name;
+<<<<<<< HEAD
   for (const t of ["list", "month"]) {
+=======
+  for (const t of ["list", "month", "thread"]) {
+>>>>>>> 7cae99a04d247f606b9a5227f22ad62eb9e15855
     $("t-" + t).setAttribute("aria-selected", t === name);
     $("v-" + t).hidden = t !== name;
   }
@@ -324,6 +337,39 @@ $("btnClear").addEventListener("click", () => {
   manager.expenses = []; toast("All expenses cleared."); renderAll();
 });
 
+<<<<<<< HEAD
+=======
+// threads demo (BulkAddTask x2)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function dots(id) { $("dots" + id).innerHTML = Array.from({ length: 5 }, () => "<i></i>").join(""); }
+dots("A"); dots("B");
+$("btnRun").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; $("btnRun").disabled = true;
+  const before = manager.size(), log = $("log");
+  log.innerHTML = ""; $("threadResult").textContent = ""; dots("A"); dots("B");
+  $("cntA").textContent = $("cntB").textContent = "0 / 5";
+  const line = t => { log.insertAdjacentHTML("beforeend", `<div>${t}</div>`); log.scrollTop = log.scrollHeight; };
+  line("Starting 2 threads, each adds 5 expenses…");
+  const task = async name => {
+    const id = name.slice(-1);
+    for (let i = 1; i <= 5; i++) {
+      manager.add("2026-11-10", `Snack ${name}-${i}`, 20 + i);
+      line(`<b>[${name}]</b> added expense #${i}`);
+      $("dots" + id).children[i - 1].classList.add("on");
+      $("cnt" + id).textContent = i + " / 5";
+      renderAll();
+      await sleep(50 + Math.random() * 120);
+    }
+  };
+  await Promise.all([task("Thread-A"), task("Thread-B")]);
+  const after = manager.size();
+  line("Both threads finished.");
+  $("threadResult").innerHTML = `Records before: <b class="num">${before}</b>, after: <b class="num">${after}</b> (expected <b class="num">${before + 10}</b>) · ${after === before + 10 ? "no record lost" : "mismatch"}`;
+  busy = false; $("btnRun").disabled = false;
+});
+
+>>>>>>> 7cae99a04d247f606b9a5227f22ad62eb9e15855
 // theme
 $("btnTheme").addEventListener("click", () => {
   const root = document.documentElement;
